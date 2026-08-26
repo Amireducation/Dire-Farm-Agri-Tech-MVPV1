@@ -1,0 +1,6 @@
+{
+  "name": "Dire Farms Agri-Tech Platform",
+  "description": "Digital platform for integrated livestock farm management, marketplace discovery, TeleBirr payment processing, role-based access control, and administrative analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

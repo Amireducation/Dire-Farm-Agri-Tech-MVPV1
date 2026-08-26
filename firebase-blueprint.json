@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DireFarmsFirebaseBlueprint",
+  "description": "Firestore Database Schema & Security Blueprint for Dire Farms Agri-Tech Platform",
+  "entities": {
+    "users": {
+      "title": "User",
+      "description": "User profiles and role assignments (farmer, seller, buyer, admin)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["farmer", "seller", "buyer", "admin"] },
+        "phone": { "type": "string" },
+        "farmName": { "type": "string" },
+        "location": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "role", "createdAt"]
+    },
+    "animals": {
+      "title": "Livestock Animal",
+      "description": "Registered livestock animals with LITS ear tag and health info",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tagId": { "type": "string" },
+        "species": { "type": "string" },
+        "breed": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "tagId", "species", "ownerId"]
+    },
+    "listings": {
+      "title": "Product Listing",
+      "description": "Marketplace livestock listings for sale",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "animalTag": { "type": "string" },
+        "price": { "type": "number" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "sellerId", "price", "status"]
+    },
+    "orders": {
+      "title": "Marketplace Order",
+      "description": "Escrow orders with TeleBirr payment tracking and transit checkpoints",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "buyerId": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "buyerId", "sellerId", "status"]
+    }
+  }
+}

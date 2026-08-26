@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Livestock animals
+    match /animals/{animalId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Health records
+    match /healthRecords/{recordId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Weight records
+    match /weightRecords/{recordId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Marketplace listings
+    match /listings/{listingId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Orders
+    match /orders/{orderId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Payments
+    match /payments/{paymentId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Feed records
+    match /feedRecords/{recordId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Disputes
+    match /disputes/{disputeId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Audit logs
+    match /auditLogs/{logId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Chat sessions and messages
+    match /chatSessions/{sessionId} {
+      allow read, write: if true;
+      match /messages/{messageId} {
+        allow read, write: if true;
+      }
+    }
+  }
+}
